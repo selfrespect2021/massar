@@ -2,26 +2,28 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>منظومة الأستاذ عبد اللطيف بلكاني - الإصدار السوسيومتري المتكامل</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة الأستاذ بلكاني - الإصدار السوسيومتري</title>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
     <style>
         :root { --main-dark: #1a2a3a; --blue-btn: #2980b9; --green-btn: #27ae60; --purple-btn: #8e44ad; --gold: #f1c40f; --red: #e74c3c; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; font-weight: bold; }
-        body { background: #e9ecef; }
+        body { background: #e9ecef; color: #333; line-height: 1.6; }
 
-        .header-app { background: var(--main-dark); padding: 25px; text-align: center; border-bottom: 5px solid var(--gold); position: sticky; top: 0; z-index: 1000; }
+        .header-app { background: var(--main-dark); padding: 25px; text-align: center; border-bottom: 5px solid var(--gold); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
         .quran-box { border: 2px solid var(--gold); padding: 12px; border-radius: 12px; display: inline-block; max-width: 90%; margin-bottom: 15px; background: rgba(255,255,255,0.05); }
-        .quran-text { color: white; font-size: 20px; line-height: 1.5; }
+        .quran-text { color: white; font-size: clamp(16px, 4vw, 20px); }
 
         .toolbar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        .btn-pro { padding: 12px 22px; border: none; border-radius: 8px; color: white; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
-        .btn-pro:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        .btn-pro { padding: 12px 20px; border: none; border-radius: 8px; color: white; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; transition: 0.3s; }
+        .btn-pro:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-        .page { background: white; width: 210mm; min-height: 297mm; margin: 20px auto; padding: 20mm; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.15); page-break-after: always; }
+        .page { background: white; width: 210mm; min-height: 297mm; margin: 20px auto; padding: 20mm; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.15); page-break-after: always; overflow: hidden; }
         .page-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid var(--blue-btn); padding-bottom: 15px; margin-bottom: 25px; }
-        .logo-box { width: 120px; height: 120px; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; border-radius: 10px; }
+        .logo-box { width: 120px; height: 120px; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; background: #fff; }
         .logo-box img { width: 100%; height: 100%; object-fit: contain; }
 
         .dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
@@ -31,19 +33,18 @@
         .stu-card { border: 2px solid #ddd; border-right: 12px solid var(--blue-btn); border-radius: 20px; margin-bottom: 25px; padding: 20px; display: grid; grid-template-columns: 130px 1fr 100px; gap: 20px; align-items: center; position: relative; background: #fff; min-height: 180px; }
         .stu-photo { width: 120px; height: 150px; border-radius: 12px; border: 2px solid #eee; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #f9f9f9; }
         .stu-photo img { width: 100%; height: 100%; object-fit: cover; }
-        .stu-name { font-size: 28px; color: var(--main-dark); }
+        .stu-name { font-size: 26px; color: var(--main-dark); display: block; }
         .avg-box { background: var(--blue-btn); color: white; border-radius: 50%; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; font-size: 36px; border: 5px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
 
         .report-section { border: 3px solid var(--main-dark); border-radius: 15px; margin-top: 25px; overflow: hidden; }
-        .section-title { background: var(--main-dark); color: white; padding: 15px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
-        table { width: 100%; border-collapse: collapse; font-size: 19px; }
-        th, td { border: 1.5px solid #ddd; padding: 15px; text-align: center; }
-        th { background: #f8f9fa; }
-
-        .btn-del-name { background: var(--red); color: white; border: none; padding: 5px 12px; border-radius: 6px; font-size: 14px; cursor: pointer; margin-right: 15px; }
+        .section-title { background: var(--main-dark); color: white; padding: 15px; font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 18px; }
+        th, td { border: 1.5px solid #ddd; padding: 12px; text-align: center; }
+        
         .footer-rights { position: absolute; bottom: 10mm; left: 0; width: 100%; text-align: center; font-size: 16px; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+        .no-print { user-select: none; }
 
-        @media print { .no-print { display: none !important; } .page { margin: 0; box-shadow: none; border: none; } }
+        @media print { .no-print { display: none !important; } .page { margin: 0; box-shadow: none; border: none; width: 100%; } }
     </style>
 </head>
 <body>
@@ -53,9 +54,9 @@
         <p class="quran-text">"وَقَالَ رَبِّ أَوۡزِعۡنيٓ أَنۡ أَشۡكُرَ نِعۡمَتَكَ ٱلَّتِيٓ أَنۡعَمۡتَ عَلَيَّ وَعَلَىٰ وَٰلِدَيَّ وَأَنۡ أَعۡمَلَ صَٰلِحٗا تَرۡضَىٰهُ وَأَدۡخِلۡنِي بِرَحۡمَتِكَ فِي عِبَادِكَ ٱلصَّٰلِحِينَ"</p>
     </div>
     <div class="toolbar">
-        <button class="btn-pro" style="background:var(--blue-btn)" onclick="document.getElementById('xlFile').click()">📁 استيراد ملف Excel</button>
-        <button class="btn-pro" style="background:var(--purple-btn)" onclick="document.getElementById('logoInp').click()">🖼️ تحميل اللوغو</button>
-        <button class="btn-pro" style="background:var(--green-btn)" onclick="exportPDF()">📄 تصدير التقارير (PDF)</button>
+        <button class="btn-pro" style="background:var(--blue-btn)" onclick="document.getElementById('xlFile').click()">📁 استيراد Excel</button>
+        <button class="btn-pro" style="background:var(--purple-btn)" onclick="document.getElementById('logoInp').click()">🖼️ اللوغو</button>
+        <button class="btn-pro" style="background:var(--green-btn)" onclick="exportPDF()">📄 تصدير PDF</button>
     </div>
     <input type="file" id="xlFile" hidden accept=".xlsx, .xls">
     <input type="file" id="logoInp" hidden accept="image/*">
@@ -64,32 +65,15 @@
 <div id="renderArea"></div>
 
 <script>
-    let students = JSON.parse(localStorage.getItem('bl_final_v6')) || [];
-    let comps = JSON.parse(localStorage.getItem('bl_final_c6')) || [];
-    let logo = localStorage.getItem('bl_final_l6') || null;
+    let students = [];
+    let comps = [];
+    let logo = localStorage.getItem('bl_github_logo') || null;
 
-    // بنك التوجيهات السوسيومترية الدقيق
     const socioGuidance = {
-        excellent: [
-            "قائد بيداغوجي مؤثر، يمتلك مهارات النمذجة والقيادة الصامتة داخل الجماعة الصفية.",
-            "عنصر استقطاب إيجابي، يساهم في رفع جودة التفاعل البيني في العمل المجموعاتي.",
-            "تميز معرفي مقرون بمكانة سوسيومترية مركزية؛ استمر في تحفيز محيطك الدراسي."
-        ],
-        good: [
-            "تفاعل اجتماعي سليم، يحتاج لتطوير المبادرة المعرفية لتعزيز مكانته الصفية.",
-            "مستوى مندمج يعكس استقراراً سيكولوجياً؛ طموحه يدفعه نحو أدوار القيادة الإيجابية.",
-            "مشاركة فاعلة، يمثل صلة وصل قوية في أنشطة التعلم بالقرين داخل الفصل."
-        ],
-        weak: [
-            "يعاني من هشاشة في الاندماج المعرفي؛ يتطلب خطة احتواء سوسيومترية لتعزيز ثقته.",
-            "مستوى يحتاج إلى تحفيز الميكانيزمات الدفاعية الإيجابية لرفع منسوب الاندماج الصفي.",
-            "خجل معرفي يؤثر على المردودية؛ يحتاج لمناخ صفي آمن لكسر حاجز العزلة البيداغوجية."
-        ],
-        critical: [
-            "مؤشر عزلة سوسيومترية حاد؛ يتطلب إعادة إدماج عبر مهام بسيطة وهادفة لاستعادة الثقة.",
-            "تعثر يكرس هامشية الدور داخل الجماعة؛ يستوجب دعماً نفس-بيداغوجي مركز وفوري.",
-            "يحتاج لبيئة حاضنة لتفادي الشعور بالاغتراب الدراسي الناجم عن فجوات التحصيل."
-        ]
+        excellent: ["قائد بيداغوجي مؤثر، يمتلك مهارات النمذجة والقيادة الصامتة.", "عنصر استقطاب إيجابي، يساهم في رفع جودة التفاعل البيني.", "تميز معرفي مقرون بمكانة سوسيومترية مركزية؛ استمر في التألق."],
+        good: ["تفاعل اجتماعي سليم، يحتاج لتطوير المبادرة المعرفية لتعزيز مكانته.", "مستوى مندمج يعكس استقراراً سيكولوجياً؛ طموحه يدفعه نحو القيادة.", "مشاركة فاعلة، يمثل صلة وصل قوية في أنشطة التعلم بالقرين."],
+        weak: ["يعاني من هشاشة في الاندماج؛ يتطلب خطة احتواء سوسيومترية لتعزيز ثقته.", "يحتاج إلى تحفيز الميكانيزمات الدفاعية الإيجابية لرفع منسوب الاندماج.", "خجل معرفي يؤثر على المردودية؛ يحتاج لمناخ آمن لكسر حاجز العزلة."],
+        critical: ["عزلة سوسيومترية حادة؛ يتطلب إعادة إدماج عبر مهام بسيطة وهادفة.", "تعثر يكرس هامشية الدور؛ يستوجب دعماً نفس-بيداغوجي مركز وفوري.", "يحتاج لبيئة حاضنة لتفادي الشعور بالاغتراب الدراسي الناجم عن الفجوات."]
     };
 
     function getSocioAdvice(avg) {
@@ -98,41 +82,33 @@
     }
 
     document.getElementById('logoInp').onchange = e => {
-        let r = new FileReader(); r.onload = ev => { logo = ev.target.result; localStorage.setItem('bl_final_l6', logo); render(); };
+        let r = new FileReader(); r.onload = ev => { logo = ev.target.result; localStorage.setItem('bl_github_logo', logo); render(); };
         r.readAsDataURL(e.target.files[0]);
     };
 
     document.getElementById('xlFile').onchange = e => {
         const reader = new FileReader();
         reader.onload = ev => {
-            const wb = XLSX.read(new Uint8Array(ev.target.result), {type: 'array'});
-            const ws = wb.Sheets[wb.SheetNames[0]];
-            comps = []; for(let r=11; r<=30; r++) { let c = ws[XLSX.utils.encode_cell({r:r, c:3})]; if(c && c.v) comps.push(c.v); }
-            students = [];
-            for(let c=4; c<=100; c++) {
-                let n = ws[XLSX.utils.encode_cell({r:10, c:c})];
-                if(n && n.v) {
-                    let s = { id: Date.now()+c, name: n.v, scores: {}, photo: null };
-                    comps.forEach((cp, i) => { let sc = ws[XLSX.utils.encode_cell({r:11+i, c:c})]; s.scores[cp] = sc ? parseFloat(sc.v) || 0 : 0; });
-                    s.avg = parseFloat((Object.values(s.scores).reduce((a,b)=>a+b,0)/comps.length).toFixed(2));
-                    s.advice = getSocioAdvice(s.avg);
-                    students.push(s);
+            try {
+                const data = new Uint8Array(ev.target.result);
+                const wb = XLSX.read(data, {type: 'array'});
+                const ws = wb.Sheets[wb.SheetNames[0]];
+                comps = []; for(let r=11; r<=30; r++) { let c = ws[XLSX.utils.encode_cell({r:r, c:3})]; if(c && c.v) comps.push(c.v); }
+                students = [];
+                for(let c=4; c<=100; c++) {
+                    let n = ws[XLSX.utils.encode_cell({r:10, c:c})];
+                    if(n && n.v) {
+                        let s = { id: Date.now()+c, name: n.v, scores: {}, photo: null };
+                        comps.forEach((cp, i) => { let sc = ws[XLSX.utils.encode_cell({r:11+i, c:c})]; s.scores[cp] = sc ? parseFloat(sc.v) || 0 : 0; });
+                        s.avg = parseFloat((Object.values(s.scores).reduce((a,b)=>a+b,0)/comps.length).toFixed(2));
+                        s.advice = getSocioAdvice(s.avg);
+                        students.push(s);
+                    }
                 }
-            }
-            save();
+                render();
+            } catch (err) { alert("حدث خطأ في قراءة الملف، تأكد أنه ملف Excel صحيح."); }
         }; reader.readAsArrayBuffer(e.target.files[0]);
     };
-
-    function save() { localStorage.setItem('bl_final_v6', JSON.stringify(students)); localStorage.setItem('bl_final_c6', JSON.stringify(comps)); render(); }
-    function deleteStudent(id) { if(confirm("حذف المتعلم؟")) { students = students.filter(s => s.id !== id); save(); } }
-    function uploadPhoto(id) {
-        let i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
-        i.onchange = e => {
-            let r = new FileReader();
-            r.onload = ev => { students.find(s => s.id === id).photo = ev.target.result; save(); };
-            r.readAsDataURL(e.target.files[0]);
-        }; i.click();
-    }
 
     function render() {
         const area = document.getElementById('renderArea'); area.innerHTML = "";
@@ -141,24 +117,24 @@
         let total = students.length, pass = students.filter(s=>s.avg>=5).length;
         let passP = ((pass/total)*100).toFixed(1), failP = (100-passP).toFixed(1);
 
-        // الصفحة 1: التحليل السوسيومتري الإجمالي
-        let p1 = createPage("📊 التوصيف السوسيومتري والتحليل البيداغوجي");
+        let p1 = createPage("📊 التوصيف السوسيومتري والتحليل الإجمالي");
         p1.innerHTML += `
             <div class="dashboard">
-                <div class="stat-card" style="background:var(--blue-btn)">👥 الكتلة الصفية<span class="stat-val">${total}</span></div>
-                <div class="stat-card" style="background:var(--green-btn)">📈 التحكم الإيجابي<span class="stat-val">${passP}%</span></div>
-                <div class="stat-card" style="background:var(--red)">⚠️ الهشاشة الدراسية<span class="stat-val">${failP}%</span></div>
+                <div class="stat-card" style="background:var(--blue-btn)">👤 المتعلمون<span class="stat-val">${total}</span></div>
+                <div class="stat-card" style="background:var(--green-btn)">📈 التحكم<span class="stat-val">${passP}%</span></div>
+                <div class="stat-card" style="background:var(--red)">⚠️ الهشاشة<span class="stat-val">${failP}%</span></div>
             </div>
             <div class="report-section">
                 <div class="section-title">🔍 التحليل السوسيومتري للجماعة الصفية</div>
-                <div style="padding:20px; font-size:20px; line-height:1.8; text-align:justify;">
-                    تكشف البنية السوسيومترية للصف عن وجود <b>نواة صلبة</b> من المتفوقين بنسبة <b>${passP}%</b> تمثل أقطاب تأثير قيادية. في المقابل، تظهر فئة المتعثرين (<b>${failP}%</b>) مؤشرات "عزلة بيداغوجية" قد تؤدي إلى انسحاب سيكولوجي.
-                    <br><b>التوصية السوسيومترية:</b> تفعيل استراتيجية التعلم بالأقران لكسر التراتبية، ودمج الفئات الهشة في أدوار وظيفية بسيطة داخل المجموعات لاستعادة مكانتهم الرمزية.
+                <div style="padding:20px; font-size:19px; text-align:justify;">
+                    تكشف البنية السوسيومترية للصف عن وجود <b>نواة صلبة</b> بنسبة <b>${passP}%</b> تمثل أقطاب تأثير. 
+                    بينما فئة الهشاشة (<b>${failP}%</b>) تعاني من "عزلة بيداغوجية".
+                    <br><b>الإجراء:</b> تفعيل التعلم بالأقران لكسر التراتبية واستعادة الثقة للفئات المنعزلة.
                 </div>
             </div>
             <div class="report-section">
-                <div class="section-title">📋 تشخيص المكونات (مقاربة التحصيل)</div>
-                <table><tr><th>المكون الدراسي</th><th>عدد المتعثرين</th><th>نسبة الهشاشة</th></tr>
+                <div class="section-title">📋 تشخيص المكونات الدراسية</div>
+                <table><tr><th>المكون</th><th>المتعثرين</th><th>النسبة</th></tr>
                 ${comps.map(c => {
                     let f = students.filter(s => s.scores[c] < 5).length;
                     return `<tr><td>${c}</td><td style="color:var(--red)">${f}</td><td>${((f/total)*100).toFixed(1)}%</td></tr>`;
@@ -166,17 +142,13 @@
             </div>`;
         area.appendChild(p1);
 
-        // صفحات البطاقات (6 في الصفحة للوضوح)
         for(let i=0; i<students.length; i+=6) {
             let p = createPage("📋 التقارير الفردية (الأداء والمكانة)");
             students.slice(i, i+6).forEach(s => {
                 p.innerHTML += `
                 <div class="stu-card">
                     <div class="stu-photo" onclick="uploadPhoto(${s.id})">${s.photo ? `<img src="${s.photo}">` : '📸'}</div>
-                    <div>
-                        <span class="stu-name">${s.name}</span> <button class="btn-del-name no-print" onclick="deleteStudent(${s.id})">حذف ✖</button>
-                        <div style="font-size:19px; margin-top:15px; color:#333; line-height:1.5;"><b>التوصيف السوسيومتري:</b> ${s.advice}</div>
-                    </div>
+                    <div><span class="stu-name">${s.name}</span><div style="font-size:18px; margin-top:10px; color:#444;"><b>التوصيف:</b> ${s.advice}</div></div>
                     <div class="avg-box" style="background:${s.avg>=5?'var(--green-btn)':'var(--red)'}">${s.avg}</div>
                 </div>`;
             });
@@ -184,9 +156,18 @@
         }
     }
 
+    function uploadPhoto(id) {
+        let i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+        i.onchange = e => {
+            let r = new FileReader();
+            r.onload = ev => { students.find(s => s.id === id).photo = ev.target.result; render(); };
+            r.readAsDataURL(e.target.files[0]);
+        }; i.click();
+    }
+
     function createPage(title) {
         let div = document.createElement('div'); div.className = 'page';
-        div.innerHTML = `<div class="page-header"><div class="logo-box">${logo ? `<img src="${logo}">` : 'اللوغو'}</div><div style="text-align:center;"><h2 style="font-size:32px;">${title}</h2><p>2025/2026</p></div><div style="width:120px;"></div></div><div class="footer-rights">إعداد الأستاذ عبد اللطيف بلكاني - منظومة التحليل السوسيومتري الذكية © 2025</div>`;
+        div.innerHTML = `<div class="page-header"><div class="logo-box">${logo ? `<img src="${logo}">` : 'اللوغو'}</div><div style="text-align:center;"><h2>${title}</h2><p>2025/2026</p></div><div style="width:120px;"></div></div><div class="footer-rights">إعداد الأستاذ عبد اللطيف بلكاني - التحليل السوسيومتري © 2025</div>`;
         return div;
     }
 
@@ -194,13 +175,12 @@
         const { jsPDF } = window.jspdf; const pdf = new jsPDF('p', 'mm', 'a4');
         const pages = document.querySelectorAll('.page');
         for(let i=0; i<pages.length; i++) {
-            const canvas = await html2canvas(pages[i], { scale: 3, useCORS: true });
+            const canvas = await html2canvas(pages[i], { scale: 2, useCORS: true });
             if(i > 0) pdf.addPage();
-            pdf.addImage(canvas.toDataURL('image/jpeg', 1.0), 'JPEG', 0, 0, 210, 297);
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
         }
-        pdf.save('Rapport_Socio_Belgani_2025.pdf');
+        pdf.save('Belgani_Socio_Report.pdf');
     }
-    window.onload = render;
 </script>
 </body>
 </html>
